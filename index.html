@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Flamengo?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1e1e2f, #2b2b45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background: #fdeeee;
+      padding: 30px;
+      border-radius: 16px;
+      text-align: center;
+      width: 320px;
+    }
+
+    video {
+      width: 150px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .button-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .yes-btn {
+      background: #ff6f91;
+      color: #fff;
+    }
+
+    .no-btn {
+      background: #999;
+      color: #fff;
+      position: fixed; /* chave da trollagem */
+      z-index: 9999;
+    }
+
+    .result-container {
+      display: none;
+    }
+
+    .result-container h2 {
+      color: #ff3d6f;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container question-container">
+    <img src="Flamengo.gif" alt="Animação" autoplay loop muted/>
+    <h2>Flamengo vai ser campãeo amanhã?</h2>
+
+    <div class="button-container">
+      <button class="yes-btn" id="yesBtn">Yes</button>
+      <button class="no-btn" id="noBtn">No</button>
+    </div>
+  </div>
+
+  <div class="container result-container">
+    
+    <img src="flamengo segue o lider.gif" alt="Animação" autoplay loop muted/>
+    <h2>Boa Flamenguista 💖</h2>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const questionContainer = document.querySelector(".question-container");
+    const resultContainer = document.querySelector(".result-container");
+
+    function moveNoRandom() {
+      const padding = 20;
+
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    }
+
+    // Desktop
+    noBtn.addEventListener("mouseenter", moveNoRandom);
+
+    // Mobile
+    noBtn.addEventListener("touchstart", moveNoRandom);
+
+    // Segurança extra: se tentar clicar
+    noBtn.addEventListener("click", moveNoRandom);
+
+    // YES funciona normal
+    yesBtn.addEventListener("click", () => {
+      questionContainer.style.display = "none";
+      resultContainer.style.display = "block";
+    });
+
+    // Primeira fuga
+    moveNoRandom();
+  </script>
+
+</body>
+</html>
